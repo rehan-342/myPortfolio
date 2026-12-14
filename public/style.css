@@ -790,16 +790,55 @@ body::before {
     .hero-visual { max-width: 520px; margin-top: 24px; }
     .highlight-grid { grid-template-columns: 1fr 1fr; }
 }
-
 @media (max-width: 900px) {
-    .nav-desktop, .nav-cta { display: none; }
-    .menu-toggle { display: flex; }
-    .nav-mobile { display: block; }
+    .nav-desktop,
+    .nav-cta {
+        display: none;
+    }
 
-    .contact-grid { grid-template-columns: 1fr; }
-    .footer-inner { grid-template-columns: 1fr; gap: 28px; }
+    .menu-toggle {
+        display: flex;
+        flex-shrink: 0;
+    }
+
+    /* Mobile menu positioning fix */
+    .nav-mobile {
+        display: block;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        width: 100%;
+        max-width: 100vw;
+        box-sizing: border-box;
+        background: var(--surface);
+        border-bottom: 1px solid var(--border);
+        overflow: hidden;
+        max-height: 0;
+        z-index: 999;
+        transition: max-height 0.3s var(--ease);
+    }
+
+    .nav-mobile.is-open {
+        max-height: 320px;
+    }
+
+    .nav-mobile ul {
+        padding: 8px 24px 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+    }
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .footer-inner {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
 }
-
 @media (max-width: 768px) {
     .project-grid { grid-template-columns: 1fr; }
     .highlight-grid { grid-template-columns: 1fr; }
